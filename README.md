@@ -1,12 +1,14 @@
 # SEMIEXPO Vietnam Tech Zoomers Challenge — AI × Semiconductor Sustainable Smart Factory
 
-**Team:** Pod 1 – Group 5 | **Lead:** Le Duc Trung (Automation & Control, Eastern International University)
+**Team:** Pod 1 – Group 5 - Eastern International University (EIU)
 
-Modular on-premise AI + Proposed Industrial Sensors (`IP67`) + Air-Gapped OT Server (`SEMI E187`) engineering package for reducing electricity and water consumption across industrial pumps, chillers, factory loads, and water reclamation systems via a vendor-neutral **Advisory-Only** boundary with zero production risk.
+**Group member:**
+1. Dao Le Ngoc Thuy
+2. Vo Hai Nam
+3. Nguyen Thien An
+4. Le Duc Trung
+5. Nguyen Hoang Tien
 
-> **100% Real Public Data Policy (0% Synthetic Simulation):** Every model, chart, metric, and RAG citation in this repository is trained and evaluated strictly on **6 real, peer-reviewed / publicly audited datasets & PDFs** with verifiable DOIs/URLs on **NVIDIA A10 GPU (24 GB VRAM)**.
-
----
 
 ## End-to-End 6-Module AI Pipeline
 
