@@ -1,0 +1,49 @@
+SEMIFAB AI VERIFICATION SUMMARY — 100% REAL PUBLIC DATASETS (NVIDIA A10 | 69.0s)
+On-Premise GPU Footprint (7B BF16): 14.24 GB / 22.1 GB VRAM
+------------------------------------------------------------------------------
+1A. CWRU 12 kHz Bearing Vibration [Real Dataset, DOI: 10.1016/j.ymssp.2015.04.021]
+    Model:         1D-CNN Autoencoder (10,229 params)
+    Metrics:       AUC=1.0000 | F1=0.9972 | Prec=0.9945 | Rec=1.0000 | FPR=0.70%
+    Confusion:     TN=284, FP=2, FN=0, TP=360
+
+1B. UCI SECOM Semiconductor Fab [Real Dataset, DOI: 10.24432/C54305, 70/30 Chronological]
+    Split:         n_test=471, fails=26 (5.52%), active_sensors=440/590
+    Metrics:       DAE AUC=0.5192 | MLP AUC=0.5527 | Balanced RF AUC=0.5465
+    Triage:        Recall@Top20% (Balanced RF) = 26.9%
+
+2.  UCI ZeMA Hydraulic Pump & Cooling System [Real Dataset, DOI: 10.24432/C5CW21]
+    1D-CNN Diag:   Cooler Acc=100.00% (Macro F1=100.00%) | Pump Leakage Acc=99.46% (7,419 params)
+    Thermal Model: Empirical OLS on real TS1/EPS1/CP -> Held-out R2=1.0000, MAE=0.04 C
+    CBF Safety:    Unconstrained RL=536 violations (<35.0 C) | Offline CQL+CBF=0 violations
+    Power Cut:     Mean motor load reduction on held-out ZeMA cycles = 4.3%
+
+3A. UCI Steel Industry Smart Factory [Real 1-Year Log, DOI: 10.24432/C52G8C]
+    Model:         LSTM 1h-Ahead Load Envelope (5,793 params, n_train=13135, n_test=4379 real steps)
+    Underpredict:  MSE=39.2% vs Pinball(q=0.90)=9.1%
+    Surge Miss:    MSE=6.2% vs Pinball(q=0.90)=1.9% (>15 kWh under)
+
+3B. UCI Water Treatment Plant [Real Plant Sensors, DOI: 10.24432/C5G88B]
+    Model:         WaterPhaseNet 1D-CNN (1,771 params, Weighted CE 4:1:1, n_test=132 real days)
+    Metrics:       3-Tier Purity Acc=65.91% | Severe High-Load Leak=21.74%
+    Glitch Test:   Fixed threshold false-clean=46/46 | AI+Despiker=0/46
+
+4.  Hybrid RAG (1106 real chunks, TSMC 2025 Sustainability Report PDF) + Qwen/Qwen2.5-7B-Instruct
+------------------------------------------------------------------------------
+Query 1: What specific energy-saving technologies, chiller/HVAC or fab equipment measures, and electricity savings metrics are reported in TSMC's 2025 Sustainability Report?
+Retrieved: [2025-TSMC-Sustainability-Report-e.pdf, p. 102] (0.723), [2025-TSMC-Sustainability-Report-e.pdf, p. 101] (0.677), [2025-TSMC-Sustainability-Report-e.pdf, p. 104] (0.643), [2025-TSMC-Sustainability-Report-e.pdf, p. 102] (0.624), [2025-TSMC-Sustainability-Report-e.pdf, p. 103] (0.613)
+
+- TSMC implemented various energy-saving measures across different categories, including tool exhaust reduction, optimization of cooling water temperature and usage, optimization of pipeline heating system temperatures, installation of aerogel insulation kits, and upgrades to hot water recovery tanks. These initiatives resulted in approximately 900 GWh of annual energy savings [2025-TSMC-Sustainability-Report-e.pdf, p. 102].
+- Specific measures included replacing yellow-light fixtures with LED lighting, implementing an AI-powered chilled water energy-saving system, and converting air compressor cooling water supply from chilled water to warm water [2025-TSMC-Sustainability-Report-e.pdf, p. 104].
+- TSMC also introduced energy-saving modes for uninterrupted power supply systems and reduced the standby temperature for local scrubber backup units [2025-TSMC-Sustainability-Report-e.pdf, p. 102].
+- Additionally, TSMC collaborated with suppliers through the EUV Dynamic Energy Saving Program, which reduced peak power consumption by 44% while maintaining production capacity [2025-TSMC-Sustainability-Report-e.pdf, p. 102].
+- The company tested standby energy-saving modes for electric-heating local scrubbers, allowing the equipment to enter sleep mode during idle periods [2025-TSMC-Sustainability-Report-e.pdf, p. 102].
+- Electricity cost savings amounted to approximately NT$3.85 billion [2025-TSMC-Sustainability-Report-e.pdf, p. 102].
+------------------------------------------------------------------------------
+Query 2: What water reclamation rates, reclaimed water plant progress, and water conservation measures are reported in TSMC's 2025 Sustainability Report?
+Retrieved: [2025-TSMC-Sustainability-Report-e.pdf, p. 106] (0.807), [2025-TSMC-Sustainability-Report-e.pdf, p. 109] (0.671), [2025-TSMC-Sustainability-Report-e.pdf, p. 134] (0.660), [2025-TSMC-Sustainability-Report-e.pdf, p. 108] (0.660), [2025-TSMC-Sustainability-Report-e.pdf, p. 134] (0.660)
+
+- Cumulative reclaimed water use at Taiwan fabs reached 23.53 million cubic meters in 2025, with a substitution rate of 18% [2025-TSMC-Sustainability-Report-e.pdf, p. 106].
+- TSMC plans to introduce reclaimed water from the Kaohsiung Qiaotou facility and expand the TSMC S.T.S.P. Reclaimed Water Plant, aiming for a daily supply capacity of 30,000 cubic meters by 2028 [2025-TSMC-Sustainability-Report-e.pdf, p. 106].
+- TSMC adopts alternative water sources such as reclaimed water and desalinated seawater to enhance water use efficiency and achieve Water Positive impact [2025-TSMC-Sustainability-Report-e.pdf, p. 106].
+- Low-conductivity water treatment technologies are used at advanced process fabs, and the use of reclaimed water is increased to reduce chemical consumption and lower salinity in discharge [2025-TSMC-Sustainability-Report-e.pdf, p. 134].
+------------------------------------------------------------------------------
