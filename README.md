@@ -1,6 +1,7 @@
 # SEMIEXPO Vietnam Tech Zoomers Challenge — AI × Semiconductor Sustainable Smart Factory
 
 **Team:** Pod 1 - Eastern International University (EIU)
+
 **Memeber:** 
 1. Dao Le Ngoc Thuy 
 2. Nguyen Hoang Tien
